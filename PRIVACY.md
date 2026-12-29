@@ -1,6 +1,6 @@
 # AsyVault Privacy Policy
 
-**Effective date: October 25, 2026**  
+**Effective date: December 29, 2026**  
 **Publisher: ASYGAMES**  
 **Product: AsyVault for Chrome/Chromium and Firefox**
 
@@ -12,11 +12,11 @@ You choose the records to store, including usernames, passwords, notes, cards, i
 The master password is not uploaded to GitHub, backup providers or an ASYGAMES server. Derived unlock keys remain in protected browser-session memory while unlocked and are cleared by locking, expiry, browser restart or extension reload. Optional Authenticator convenience unlock stores a separately encrypted authorization capsule and a non-extractable wrapping key in the authorized browser profile. These device-specific unlock materials are excluded from portable backups and synchronization. This convenience feature is not hardware-backed protection against a compromised browser profile. The original master password is required to authorize a new browser and restore encrypted backups.
 
 ## 2. Website assistance and passkeys
-AsyVault injects bundled scripts on eligible HTTPS websites after the browser grants the requested site access. The website assistant can inspect login and supported form fields, show matching-account suggestions, fill selected records and offer to save or update credentials. Saving captured credentials requires the extension's confirmation flow. Existing opt-outs and browser site-access restrictions are respected; the website form assistant can be disabled in Settings.
+AsyVault injects bundled scripts on eligible HTTPS websites after the browser grants the requested site access. The website assistant can inspect login and supported form fields, show matching-account suggestions, fill selected records and offer to save or update credentials. Saving captured credentials requires the extension's confirmation flow. The optional panic button changes the passwords of the accounts you select: after you confirm with the master password it opens the selected websites in browser tabs, signs in with the saved credentials, enters a newly generated password on the website's own password page and saves it in the encrypted vault. It runs only when you start it, and nothing about it is sent to ASYGAMES. Existing opt-outs and browser site-access restrictions are respected; the website form assistant can be disabled in Settings.
 
 Passkey integration handles supported WebAuthn requests separately from the optional form assistant. After user approval, the requesting website receives the WebAuthn response needed for registration or authentication. Private signing keys remain in the encrypted vault and trusted extension contexts.
 
-Current tab/frame URLs, frame ancestry and Permissions-Policy response headers are processed to check origin, navigation and iframe authorization. A short session diagnostic retains fixed stage/error categories and timestamps for up to five minutes; it does not retain challenge values, credential IDs, account names or private keys. AsyVault does not build a general browsing-history database.
+Current tab/frame URLs, frame ancestry and Permissions-Policy response headers are processed to check origin, navigation and iframe authorization. A short session diagnostic retains fixed stage/error categories and timestamps. It is ignored after five minutes and removed when the tab or browser closes; it does not retain challenge values, credential IDs, account names or private keys. AsyVault does not build a general browsing-history database.
 
 ## 3. GitHub and user-configured backups
 Current first-run setup for a newly created vault asks the user to connect GitHub to finish setup. Existing or imported vaults can be used locally without reconnecting, and automatic synchronization can be disabled. Connecting uses GitHub OAuth Device Flow with the broad repo scope: the token can technically access other private repositories available to your account. AsyVault's code restricts its own backup operations to your private asyvault-data repository; this restriction is not a GitHub-enforced token boundary.
